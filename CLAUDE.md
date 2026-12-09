@@ -41,8 +41,8 @@ fetch /low-stock ──> capture_history(all items)   # snapshot price+stock (no
   columns (`grade_normalized`, `scale_ai`, `product_type_ai`, `brand_ai`,
   `audience_ai`, `classification_confidence`, `ai_notes`).
 - **Post copy** (`postcopy.py`) is deterministic and matches n8n `02`'s
-  "Build Facebook Post Copy" exactly; the link is shortened Bitly→TinyURL→affiliate
-  (`shortener.py`). `suggested_caption` is an *optional* LLM extra for the reviewer.
+  "Build Facebook Post Copy" exactly; the link is shortened YOURLS→TinyURL→affiliate
+  (`shortener.py`; a YOURLS link is used only if it opens publicly). `suggested_caption` is an *optional* LLM extra for the reviewer.
 
 ### Two orchestration styles (batch fan-out vs Ralph loop)
 The pipeline ships both on purpose:
@@ -112,7 +112,7 @@ docker compose up -d --build lowstock-agent lowstock-review
   `STOCK_URGENCY_THRESHOLD` (default 5, matches `02`), `DEAL_DROP_PCT`,
   `USE_PRICE_DELTA_GATE`, `CLASSIFIER_MODEL` (default `haiku`), `CLASSIFIER_BATCH_SIZE`,
   `CAPTION_MODEL` (default `sonnet`), `ENABLE_SUGGESTED_CAPTION`, `ENABLE_SHORTENER`,
-  `BITLY_ACCESS_TOKEN`, `MAX_CONCURRENCY`, `HLJ_FETCH_TIMEOUT`.
+  `YOURLS_DOMAIN_URL`, `YOURLS_SIGNATURE`, `YOURLS_API_URL` (optional), `MAX_CONCURRENCY`, `HLJ_FETCH_TIMEOUT`.
 - Scheduled runner / review: `RUN_INTERVAL_HOURS` (default 6), `RUN_THRESHOLD`,
   `RUN_LIMIT`, `RUN_ON_START`, `REVIEW_PORT` (default 8011). See
   `scripts/lowstock_agent/config.py`.

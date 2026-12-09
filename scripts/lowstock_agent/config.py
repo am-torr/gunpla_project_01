@@ -50,9 +50,11 @@ class Settings(BaseSettings):
     # Post copy / caption
     ENABLE_SUGGESTED_CAPTION: bool = True  # also produce an LLM caption for the reviewer
 
-    # Link shortening (mirrors 02: Bitly -> TinyURL -> raw affiliate fallback)
+    # Link shortening (own YOURLS -> TinyURL -> raw affiliate fallback)
     ENABLE_SHORTENER: bool = True
-    BITLY_ACCESS_TOKEN: str = ""
+    YOURLS_DOMAIN_URL: str = ""   # public address, e.g. https://go.ugfinds.online
+    YOURLS_API_URL: str = ""      # optional internal API address; default <domain>/yourls-api.php
+    YOURLS_SIGNATURE: str = ""
 
     # Orchestration
     MAX_CONCURRENCY: int = 4
