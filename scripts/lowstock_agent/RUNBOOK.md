@@ -23,7 +23,7 @@ for a human to review. It runs **in parallel to the n8n flow and never auto-post
 - **Claude Code CLI on PATH** — the SDK drives it as a subprocess:
   `npm install -g @anthropic-ai/claude-code`
 - **`.env`** keys: `ANTHROPIC_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
-  (optional: `BITLY_ACCESS_TOKEN`)
+  (optional: `YOURLS_DOMAIN_URL` + `YOURLS_SIGNATURE`; without them links use TinyURL)
 - **DB migration applied** (additive): `agent_drafts`, `price_history`,
   `check_repost_cooldown`. Verify with the query in §7.
 - **For live runs:** the `hlj-lowstock` service reachable (`docker compose up -d hlj-lowstock`).
